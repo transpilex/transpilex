@@ -15,6 +15,14 @@ Point it at an HTML template built with Bootstrap or Tailwind and it will:
 - generate routes or controllers where the framework needs them
 - copy your assets and merge your `package.json` dependencies
 
+<p align="center">
+  <a href="assets/demo-small.mp4">
+    <img src="assets/demo-preview.png" alt="Watch the TranspileX demo video" width="800">
+  </a>
+  <br>
+  <em>Watch the demo (1:51): one Bootstrap template converted to all 16 frameworks</em>
+</p>
+
 ## Contents
 
 - [Supported frameworks](#supported-frameworks)
