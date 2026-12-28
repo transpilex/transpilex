@@ -16,11 +16,9 @@ Point it at an HTML template built with Bootstrap or Tailwind and it will:
 - copy your assets and merge your `package.json` dependencies
 
 <p align="center">
-  <a href="assets/demo-small.mp4">
-    <img src="assets/demo-preview.png" alt="Watch the TranspileX demo video" width="800">
-  </a>
+  <img src="assets/demo.gif" alt="TranspileX demo: converting one Bootstrap template to all 16 frameworks" width="800">
   <br>
-  <em>Watch the demo (1:51): one Bootstrap template converted to all 16 frameworks</em>
+  <em>One Bootstrap template converted to all 16 frameworks (sped up)</em>
 </p>
 
 ## Contents
