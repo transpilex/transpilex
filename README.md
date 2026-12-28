@@ -1,4 +1,9 @@
-# Transpilex
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="TranspileX" width="360">
+  </picture>
+</h1>
 
 Transpilex is a command-line tool that converts a static HTML template into a working project for the web framework of your choice.
 
