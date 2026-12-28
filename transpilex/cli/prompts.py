@@ -4,7 +4,7 @@ import questionary
 from questionary import Style
 
 from transpilex.config.base import (
-    SUPPORTED_FRAMEWORKS, VITE_ONLY, SUPPORTED_PIPELINES,
+    SUPPORTED_FRAMEWORKS, get_supported_pipelines,
     SOURCE_PATH, ASSETS_PATH, DESTINATION_PATH,
     DEFAULT_PIPELINE, PARTIALS_PATH, UI_LIBRARIES, DEFAULT_UI_LIBRARY, PHP_VITE_ASSETS_PATH, PHP_ASSETS_PATH,
     PHP_VITE_PARTIALS_PATH, PHP_PARTIALS_PATH, PHP_VARIABLE_REPLACEMENT, PHP_EXTENSION, PAGES_PATH, LARAVEL_ASSETS_PATH,
@@ -89,16 +89,18 @@ def ask_project_config():
         default=DEFAULT_UI_LIBRARY,
     ).ask())
 
-    if framework not in VITE_ONLY:
+    pipelines = get_supported_pipelines(framework)
+
+    if len(pipelines) > 1:
         frontend_pipeline = safe_ask(questionary.select(
             "Select Frontend Pipeline:",
-            choices=SUPPORTED_PIPELINES,
+            choices=pipelines,
             style=fresh_style,
             qmark=CUSTOM_QMARK,
             default=DEFAULT_PIPELINE
         ).ask())
     else:
-        frontend_pipeline = 'Vite'
+        frontend_pipeline = pipelines[0]
 
     src_path = safe_ask(questionary.path(
         "Source Folder Path:",
@@ -400,7 +402,11 @@ def process_cli_config(cli_args):
         if not cli_args.get(key):
             raise ValueError(f"Missing required argument: --{key.replace('_', '-')}")
 
-    project_name = cli_args['project_name']
+    project_name = cli_args['project_name'].strip()
+    name_check = is_valid_project_name(project_name)
+    if name_check is not True:
+        raise ValueError(f"Invalid project name '{project_name}'. {name_check}")
+
     framework = cli_args['framework'].lower()
     ui_library = cli_args['ui_library'].lower()
     frontend_pipeline = cli_args['frontend_pipeline'].lower()
@@ -408,11 +414,14 @@ def process_cli_config(cli_args):
     src_path = Path(cli_args['src_path']).resolve()
     dest_path = Path(cli_args['dest_path'])
 
-    if framework in VITE_ONLY and frontend_pipeline != 'vite':
-        raise ValueError(f"Framework '{framework}' is Vite-only. Pipeline must be 'vite'.")
-    elif framework not in VITE_ONLY and framework in SUPPORTED_FRAMEWORKS:
-        if frontend_pipeline not in SUPPORTED_PIPELINES:
-            raise ValueError(f"Pipeline '{frontend_pipeline}' is not valid for non-Vite-only frameworks.")
+    supported_frameworks = [f.lower() for f in SUPPORTED_FRAMEWORKS]
+    if framework not in supported_frameworks:
+        raise ValueError(f"Unknown framework '{framework}'. Choose from: {', '.join(supported_frameworks)}")
+
+    pipelines = [p.lower() for p in get_supported_pipelines(framework)]
+    if frontend_pipeline not in pipelines:
+        raise ValueError(f"Pipeline '{frontend_pipeline}' is not supported for '{framework}'. "
+                         f"Choose from: {', '.join(pipelines)}")
 
     suffix = ""
     if frontend_pipeline == "vite":

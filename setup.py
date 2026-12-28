@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from setuptools import setup, find_packages
 
 from transpilex.config.package import PACKAGE_NAME, PACKAGE_VERSION, PACKAGE_DESCRIPTION, PACKAGE_AUTHOR, \
@@ -7,6 +9,8 @@ setup(
     name=PACKAGE_NAME,
     version=PACKAGE_VERSION,
     description=PACKAGE_DESCRIPTION,
+    long_description=(Path(__file__).parent / "README.md").read_text(encoding="utf-8"),
+    long_description_content_type="text/markdown",
     author=PACKAGE_AUTHOR,
     author_email=PACKAGE_AUTHOR_EMAIL,
     packages=find_packages(),
@@ -73,4 +77,6 @@ setup(
         ],
     },
     license=PACKAGE_LICENSE,
+    license_files=["LICENSE"],
+    python_requires=">=3.10",
 )

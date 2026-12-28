@@ -25,6 +25,29 @@ DEFAULT_UI_LIBRARY = "Bootstrap"
 
 VITE_ONLY = ["Laravel"]
 
+GULP_ONLY = [
+    "CakePHP",
+    "Codeigniter",
+    "Node",
+    "Flask",
+    "Symfony",
+    "Blazor",
+    "FastAPI",
+    "Yii",
+    "AIOHTTP"
+]
+
+
+def get_supported_pipelines(framework: str) -> list[str]:
+    """Return the pipelines a framework supports (framework name is case-insensitive)."""
+    name = framework.lower()
+    if name in (f.lower() for f in VITE_ONLY):
+        return ["Vite"]
+    if name in (f.lower() for f in GULP_ONLY):
+        return ["Gulp"]
+    return SUPPORTED_PIPELINES
+
+
 SOURCE_PATH = "./html"
 PAGES_PATH = f"{SOURCE_PATH}/src"
 ASSETS_PATH = f"{SOURCE_PATH}/src/assets"
